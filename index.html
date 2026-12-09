@@ -1,393 +1,502 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-<meta charset="UTF-">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ERGOpracownik 2.0 - Ocena Stanowiska</title>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>ERGOpracownik 2.0</title>
 
 <style>
+
 :root{
-  --ergo-red:#e31e24;
-  --ergo-dark:#555;
-  --bg:#f5f6f8;
-  --card:#ffffff;
+ --primary:#e31e24;
+ --secondary:#4b5563;
+ --bg:#f3f4f6;
+ --card:#ffffff;
 }
 
 *{
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
 }
 
 body{
-  font-family:Segoe UI,Arial,sans-serif;
-  background:var(--bg);
-  color:#333;
+ font-family:'Segoe UI',sans-serif;
+ background:var(--bg);
+ color:#222;
+ min-height:100vh;
 }
 
 header{
-  background:var(--ergo-red);
-  color:#fff;
-  text-align:center;
-  padding:20px;
+ background:var(--primary);
+ color:white;
+ text-align:center;
+ padding:25px;
+ box-shadow:0 3px 10px rgba(0,0,0,.2);
 }
 
 header h1{
-  font-size:2rem;
+ font-size:2rem;
+ margin-bottom:8px;
+}
+
+header p{
+ opacity:.9;
 }
 
 .container{
-  max-width:900px;
-  margin:auto;
-  padding:20px;
+ max-width:1000px;
+ margin:auto;
+ padding:20px;
 }
 
 .card{
-  background:var(--card);
-  padding:24px;
-  border-radius:16px;
-  box-shadow:0 4px 12px rgba(0,0,0,.08);
-  margin-bottom:20px;
+ background:white;
+ border-radius:15px;
+ padding:25px;
+ box-shadow:0 4px 12px rgba(0,0,0,.08);
+ margin-bottom:20px;
 }
 
-.progress-wrapper{
-  width:100%;
-  height:12px;
-  background:#ddd;
-  border-radius:50px;
-  overflow:hidden;
-  margin-bottom:20px;
-}
-
-.progress-bar{
-  height:100%;
-  width:0%;
-  background:var(--ergo-red);
-  transition:.3s;
-}
-
-.question{
-  font-size:1.2rem;
-  margin-bottom:20px;
-  line-height:1.5;
-}
-
-.buttons{
-  display:flex;
-  gap:10px;
-}
-
-.btn{
-  border:none;
-  padding:12px 20px;
-  border-radius:10px;
-  cursor:pointer;
-  font-size:1rem;
-}
-
-.btn-yes{
-  background:#2e7d32;
-  color:white;
-}
-
-.btn-no{
-  background:var(--ergo-red);
-  color:white;
-}
-
-.feedback{
-  margin-top:20px;
-  padding:16px;
-  border-radius:10px;
-  display:none;
-}
-
-.feedback.show{
-  display:block;
-}
-
-.feedback.good{
-  background:#e8f5e9;
-}
-
-.feedback.bad{
-  background:#fff3f3;
-  border-left:5px solid var(--ergo-red);
-}
-
-.result-item{
-  background:#fff7f7;
-  border-left:5px solid var(--ergo-red);
-  padding:15px;
-  margin:10px 0;
-}
-
-.hidden{
-  display:none;
-}
-
-.start{
+.start-screen{
  text-align:center;
 }
 
-.start button{
- margin-top:20px;
- background:var(--ergo-red);
+.start-screen button{
+ background:var(--primary);
  color:white;
  border:none;
- padding:15px 30px;
+ padding:15px 35px;
  border-radius:10px;
- font-size:1rem;
  cursor:pointer;
+ font-size:1rem;
+ margin-top:20px;
 }
 
-.restart{
-  background:var(--ergo-red);
-  color:#fff;
-  border:none;
-  padding:12px 20px;
-  border-radius:10px;
-  margin-top:20px;
-  cursor:pointer;
+.progress-wrapper{
+ width:100%;
+ background:#ddd;
+ height:15px;
+ border-radius:30px;
+ overflow:hidden;
+ margin-bottom:20px;
 }
+
+.progress{
+ width:0%;
+ height:100%;
+ background:var(--primary);
+ transition:.4s ease;
+}
+
+.section-title{
+ color:var(--primary);
+ margin-bottom:10px;
+ font-weight:600;
+}
+
+.question-counter{
+ color:#666;
+ margin-bottom:10px;
+}
+
+.question-text{
+ font-size:1.2rem;
+ line-height:1.5;
+ margin-bottom:20px;
+}
+
+.answer-buttons{
+ display:flex;
+ gap:15px;
+ flex-wrap:wrap;
+}
+
+.answer-buttons button{
+ flex:1;
+ min-width:150px;
+ border:none;
+ padding:14px;
+ border-radius:10px;
+ cursor:pointer;
+ font-size:1rem;
+}
+
+.yes{
+ background:#2e7d32;
+ color:white;
+}
+
+.no{
+ background:#e31e24;
+ color:white;
+}
+
+.feedback{
+ margin-top:20px;
+ padding:16px;
+ border-radius:10px;
+ display:none;
+}
+
+.feedback.good{
+ display:block;
+ background:#e8f5e9;
+}
+
+.feedback.bad{
+ display:block;
+ background:#fff0f0;
+ border-left:5px solid #e31e24;
+}
+
+.hidden{
+ display:none;
+}
+
+.result-box{
+ background:#fff7f7;
+ border-left:5px solid var(--primary);
+ padding:15px;
+ margin-bottom:10px;
+ border-radius:8px;
+}
+
+footer{
+ text-align:center;
+ padding:15px;
+ color:#999;
+}
+
 </style>
-</head>
 
+</head>
+<script>
+
+const questions = [
+
+/* KRZESŁO */
+
+{
+section:"Krzesło",
+question:"Czy krzesło ma wystarczającą regulację wysokości siedziska?",
+tip:"Zakres regulacji powinien wynosić minimum 40–50 cm i umożliwiać ustawienie stóp na podłodze oraz łokci na wysokości klawiatury."
+},
+
+{
+section:"Krzesło",
+question:"Czy krzesło ma regulację wysokości oparcia?",
+tip:"Oparcie powinno podpierać odcinek lędźwiowy kręgosłupa. Jeśli nie ma regulacji, rozważ wymianę krzesła."
+},
+
+{
+section:"Krzesło",
+question:"Czy krzesło ma regulację kąta odchylenia oparcia?",
+tip:"Możliwość odchylenia pozwala zmieniać pozycję podczas pracy i zmniejsza obciążenie kręgosłupa."
+},
+
+{
+section:"Krzesło",
+question:"Czy siedzisko i oparcie są odpowiednio wyprofilowane?",
+tip:"Siedzisko nie powinno uciskać dołu podkolanowego, a plecy powinny wygodnie opierać się o oparcie."
+},
+
+{
+section:"Krzesło",
+question:"Czy krzesło ma regulowane podłokietniki?",
+tip:"Jeżeli nie posiada regulowanych podłokietników, rozważ wymianę krzesła."
+},
+
+/* BIURKO */
+
+{
+section:"Biurko",
+question:"Czy powierzchnia blatu jest wystarczająca do ustawienia sprzętu i pracy biurowej?",
+tip:"Minimalna wolna powierzchnia blatu to około 100 x 80 cm. Głębokość powinna wynosić minimum 70 cm."
+},
+
+{
+section:"Biurko",
+question:"Czy pod biurkiem jest wystarczająco dużo miejsca na nogi?",
+tip:"Usuń kosze, pudełka, przewody i inne przeszkody ograniczające przestrzeń."
+},
+
+{
+section:"Biurko",
+question:"Czy klawiatura znajduje się na poziomie łokci?",
+tip:"Wyreguluj wysokość biurka lub krzesła. Rozważ model z regulacją wysokości."
+},
+
+{
+section:"Biurko",
+question:"Czy zapewnione jest podparcie przedramion?",
+tip:"Podłokietniki powinny znajdować się na wysokości blatu. Przesuń klawiaturę i mysz bliżej ciała."
+},
+
+{
+section:"Biurko",
+question:"Czy możesz swobodnie odsunąć krzesło i wygodnie usiąść oraz wstać?",
+tip:"Usuń przeszkody wokół stanowiska i pozostaw minimum 60–80 cm wolnej przestrzeni za krzesłem."
+},
+
+{
+section:"Biurko",
+question:"Czy monitor znajduje się bezpośrednio przed Tobą?",
+tip:"Monitor ustaw centralnie. Przy dwóch monitorach główny powinien znajdować się dokładnie przed użytkownikiem."
+},
+
+/* MONITOR */
+
+{
+section:"Monitor",
+question:"Czy obraz na monitorze jest czytelny i odpowiednio ustawiony?",
+tip:"Dostosuj kontrast, jasność, rozdzielczość i wielkość czcionki. Unikaj odblasków."
+},
+
+{
+section:"Monitor",
+question:"Czy ekran monitora znajduje się w odległości 60–70 cm od oczu?",
+tip:"Monitor powinien znajdować się mniej więcej na długość wyciągniętej ręki."
+},
+
+{
+section:"Monitor",
+question:"Czy górna krawędź monitora znajduje się na wysokości oczu lub nieco poniżej?",
+tip:"Środek ekranu powinien znajdować się około 15–25 stopni poniżej poziomu oczu."
+},
+
+{
+section:"Monitor",
+question:"Czy stanowisko wyposażone jest w oddzielną klawiaturę?",
+tip:"Przy pracy na laptopie stosuj zewnętrzną klawiaturę i mysz."
+},
+
+/* URZĄDZENIA */
+
+{
+section:"Klawiatura i urządzenia",
+question:"Czy klawiatura znajduje się na wysokości łokci?",
+tip:"Łokcie powinny tworzyć kąt około 90 stopni i znajdować się na wysokości klawiatury."
+},
+
+{
+section:"Klawiatura i urządzenia",
+question:"Czy stanowisko wyposażone jest w wygodną mysz komputerową?",
+tip:"Dobierz mysz do wielkości dłoni. Rozważ mysz pionową lub podkładkę pod nadgarstek."
+},
+
+{
+section:"Klawiatura i urządzenia",
+question:"Czy podczas pracy na laptopie korzystasz z podstawki lub monitora?",
+tip:"Podnieś ekran laptopa do wysokości oczu i używaj oddzielnej klawiatury."
+},
+
+{
+section:"Klawiatura i urządzenia",
+question:"Czy korzystasz ze słuchawek podczas długich rozmów telefonicznych?",
+tip:"Nie przytrzymuj telefonu barkiem. Używaj słuchawek przewodowych lub bezprzewodowych."
+},
+
+{
+section:"Klawiatura i urządzenia",
+question:"Czy masz możliwość korzystania z podnóżka?",
+tip:"Jeżeli stopy nie sięgają podłogi, zastosuj podnóżek."
+},
+
+/* ORGANIZACJA PRACY */
+
+{
+section:"Organizacja pracy",
+question:"Czy praca siedząca trwa krócej niż 6 godzin dziennie?",
+tip:"Wprowadzaj zmiany pozycji i elementy pracy stojącej."
+},
+
+{
+section:"Organizacja pracy",
+question:"Czy możesz robić regularne przerwy lub zmieniać pozycję?",
+tip:"Planuj 5–10 minut przerwy na każdą godzinę pracy."
+},
+
+{
+section:"Organizacja pracy",
+question:"Czy możesz przyjmować wyprostowaną i nieskręconą pozycję ciała?",
+tip:"Monitor, klawiatura i mysz powinny być ustawione centralnie."
+},
+
+{
+section:"Organizacja pracy",
+question:"Czy ramiona są rozluźnione, a plecy podparte przez oparcie?",
+tip:"Wyreguluj podłokietniki i zapewnij podparcie odcinka lędźwiowego."
+},
+
+{
+section:"Organizacja pracy",
+question:"Czy wiesz, jak regulować swoje krzesło i robisz to w razie potrzeby?",
+tip:"Sprawdź wszystkie mechanizmy regulacyjne i dostosuj je do siebie."
+},
+
+{
+section:"Organizacja pracy",
+question:"Czy robisz przerwy około 5 minut na każdą godzinę pracy?",
+tip:"Ustaw przypomnienia i wykonuj krótkie ćwiczenia rozciągające."
+},
+
+{
+section:"Organizacja pracy",
+question:"Czy wykonujesz wszystkie zadania w godzinach pracy bez nadgodzin?",
+tip:"Przeanalizuj zakres obowiązków i priorytety razem z przełożonym."
+},
+
+{
+section:"Organizacja pracy",
+question:"Czy liczba zadań pozwala pracować bez stałej presji czasu?",
+tip:"Ustal priorytety i realistyczne terminy realizacji zadań."
+},
+
+{
+section:"Organizacja pracy",
+question:"Czy istnieje możliwość wymiany informacji w zespole?",
+tip:"Wprowadź regularne spotkania i ustal zasady komunikacji."
+},
+
+{
+section:"Organizacja pracy",
+question:"Czy wsparcie przełożonego jest wystarczające?",
+tip:"Regularnie omawiaj trudności, potrzeby oraz postępy w pracy."
+}
+
+];
+
+</script>
 <body>
 
 <header>
-  <h1>ERGOpracownik 2.0</h1>
-  <p>Ocena ergonomiczna stanowiska pracy</p>
+
+<h1>ERGOpracownik 2.0</h1>
+
+<p>
+Ergonomiczna ocena stanowiska pracy
+</p>
+
 </header>
 
 <div class="container">
 
-<div id="startScreen" class="card start">
-<h2>Witaj</h2>
+<div id="startScreen" class="card start-screen">
+
+<h2>Ocena stanowiska pracy</h2>
+
+<br>
+
 <p>
-Wypełnij krótką ocenę stanowiska pracy.
-Po każdej odpowiedzi otrzymasz wskazówki ergonomiczne.
+
+Wypełnij checklistę ergonomii opracowaną na podstawie materiałów
+<Centralny Instytut Ochrony Pracy – PIB>. Następnie otrzymasz
+indywidualny plan poprawy ergonomii.
+
 </p>
 
 <button onclick="startAssessment()">
+
 Rozpocznij ocenę
+
 </button>
+
 </div>
 
 <div id="assessment" class="hidden">
 
 <div class="progress-wrapper">
-<div class="progress-bar" id="progress"></div>
+
+<div id="progressBar" class="progress"></div>
+
 </div>
 
 <div class="card">
 
-<p id="counter"></p>
+<div id="sectionTitle"
+class="section-title">
+Sekcja
+</div>
 
-<div id="question" class="question"></div>
+<div id="counter"
+class="question-counter">
+Pytanie
+</div>
 
-<div class="buttons">
-<button class="btn btn-yes" onclick="answer(true)">
+<div id="question"
+class="question-text">
+Treść pytania
+</div>
+
+<div class="answer-buttons">
+
+<button class="yes"
+
+onclick="answer(true)">
+
 TAK
+
 </button>
 
-<button class="btn btn-no" onclick="answer(false)">
+<button class="no"
+
+onclick="answer(false)">
+
 NIE
-</button>
-</div>
 
-<div id="feedback" class="feedback"></div>
-
-</div>
-
-</div>
-
-<div id="results" class="hidden card">
-
-<h2>Plan poprawy ergonomii</h2>
-
-<div id="recommendations"></div>
-
-<button class="restart" onclick="location.reload()">
-Wykonaj ocenę ponownie
 </button>
 
 </div>
 
+<div id="feedback"
+class="feedback">
 </div>
 
-<script>
-
-const questions = [
-
-{
-text:"Czy górna krawędź monitora znajduje się na wysokości oczu?",
-tip:"Podnieś monitor tak, aby górna krawędź ekranu była na wysokości oczu."
-},
-
-{
-text:"Czy monitor znajduje się w odległości około 60–70 cm od oczu?",
-tip:"Ustaw monitor w odległości wyciągniętej ręki."
-},
-
-{
-text:"Czy ekran znajduje się bezpośrednio przed Tobą?",
-tip:"Przestaw monitor centralnie względem ciała."
-},
-
-{
-text:"Czy stopy opierają się swobodnie o podłogę?",
-tip:"Użyj podnóżka lub wyreguluj wysokość krzesła."
-},
-
-{
-text:"Czy kolana tworzą kąt około 90°?",
-tip:"Dostosuj wysokość siedziska."
-},
-
-{
-text:"Czy przedramiona spoczywają swobodnie podczas pracy?",
-tip:"Dostosuj wysokość blatu lub podłokietników."
-},
-
-{
-text:"Czy nadgarstki pozostają w neutralnej pozycji?",
-tip:"Przesuń klawiaturę bliżej krawędzi biurka."
-},
-
-{
-text:"Czy korzystasz z zewnętrznej klawiatury przy laptopie?",
-tip:"Przy pracy powyżej 1 godziny używaj klawiatury zewnętrznej."
-},
-
-{
-text:"Czy korzystasz z myszki ustawionej blisko klawiatury?",
-tip:"Przesuń mysz bliżej ciała."
-},
-
-{
-text:"Czy wykonujesz krótkie przerwy co godzinę?",
-tip:"Wprowadź 5-minutową przerwę po każdej godzinie pracy."
-},
-
-{
-text:"Czy zmieniasz pozycję podczas pracy?",
-tip:"Regularnie wstawaj i zmieniaj pozycję."
-},
-
-{
-text:"Czy miejsce pracy jest odpowiednio oświetlone?",
-tip:"Ustaw monitor bokiem do okna i zapewnij dodatkowe oświetlenie."
-}
-
-];
-
-let current=0;
-let recommendations=[];
-
-function startAssessment(){
-document.getElementById('startScreen').classList.add('hidden');
-document.getElementById('assessment').classList.remove('hidden');
-loadQuestion();
-}
-
-function loadQuestion(){
-
-let q=questions[current];
-
-document.getElementById('question').innerText=q.text;
-
-document.getElementById('counter').innerText=
-"Pytanie "+(current+1)+" z "+questions.length;
-
-document.getElementById('feedback').className='feedback';
-
-document.getElementById('feedback').innerHTML='';
-
-document.getElementById('progress').style.width=
-((current)/questions.length*100)+'%';
-}
-
-function answer(isYes){
-
-const feedback=document.getElementById('feedback');
-feedback.classList.add('show');
-
-if(isYes){
-
-feedback.classList.add('good');
-feedback.innerHTML=
-'✅ Prawidłowo';
-
-}else{
-
-feedback.classList.add('bad');
-feedback.innerHTML=
-'⚠️ '+questions[current].tip;
-
-recommendations.push({
-question:questions[current].text,
-tip:questions[current].tip
-});
-}
-
-setTimeout(()=>{
-
-current++;
-
-if(current<questions.length){
-
-loadQuestion();
-
-}else{
-
-showResults();
-
-}
-
-},1200);
-
-}
-
-function showResults(){
-
-document.getElementById('assessment').classList.add('hidden');
-
-document.getElementById('results').classList.remove('hidden');
-
-let html='';
-
-if(recommendations.length===0){
-
-html=`
-<div class="result-item">
-✅ Nie wykryto obszarów wymagających poprawy.
-</div>`;
-
-}else{
-
-recommendations.forEach(item=>{
-
-html+=`
-<div class="result-item">
-<b>${item.question}</b><br><br>
-${item.tip}
 </div>
-`;
 
-});
+</div>
 
-localStorage.setItem(
-'ergoAssessment',
-JSON.stringify(recommendations)
-);
+<div id="results"
 
-}
+class="hidden card">
 
-document.getElementById('recommendations').innerHTML=html;
-}
+<h2>
 
-</script>
+Twój plan poprawy ergonomii
 
-</body>
-</html>
+</h2>
+
+<br>
+
+<div id="recommendations">
+
+</div>
+
+<button
+onclick="restartAssessment()"
+style="
+background:#e31e24;
+color:white;
+border:none;
+padding:15px 25px;
+border-radius:10px;
+cursor:pointer;
+margin-top:20px;
+">
+
+Nowa ocena
+
+</button>
+
+</div>
+
+</div>
+
+<footer>
+
+ERGOpracownik 2.0
+
+</footer>
