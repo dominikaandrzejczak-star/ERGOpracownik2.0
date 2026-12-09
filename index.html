@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ERGOpracownik 2.0 - Ocena Stanowiska</title>
+
+<style>
+:root{
+  --ergo-red:#e31e24;
+  --ergo-dark:#555;
+  --bg:#f5f6f8;
+  --card:#ffffff;
+}
+
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body{
+  font-family:Segoe UI,Arial,sans-serif;
+  background:var(--bg);
+  color:#333;
+}
+
+header{
+  background:var(--ergo-red);
+  color:#fff;
+  text-align:center;
+  padding:20px;
+}
+
+header h1{
+  font-size:2rem;
+}
+
+.container{
+  max-width:900px;
+  margin:auto;
+  padding:20px;
+}
+
+.card{
+  background:var(--card);
+  padding:24px;
+  border-radius:16px;
+  box-shadow:0 4px 12px rgba(0,0,0,.08);
+  margin-bottom:20px;
+}
+
+.progress-wrapper{
+  width:100%;
+  height:12px;
+  background:#ddd;
+  border-radius:50px;
+  overflow:hidden;
+  margin-bottom:20px;
+}
+
+.progress-bar{
+  height:100%;
+  width:0%;
+  background:var(--ergo-red);
+  transition:.3s;
+}
+
+.question{
+  font-size:1.2rem;
+  margin-bottom:20px;
+  line-height:1.5;
+}
+
+.buttons{
+  display:flex;
+  gap:10px;
+}
+
+.btn{
+  border:none;
+  padding:12px 20px;
+  border-radius:10px;
+  cursor:pointer;
+  font-size:1rem;
+}
+
+.btn-yes{
+  background:#2e7d32;
+  color:white;
+}
+
+.btn-no{
+  background:var(--ergo-red);
+  color:white;
+}
+
+.feedback{
+  margin-top:20px;
+  padding:16px;
+  border-radius:10px;
+  display:none;
+}
+
+.feedback.show{
+  display:block;
+}
+
+.feedback.good{
+  background:#e8f5e9;
+}
+
+.feedback.bad{
+  background:#fff3f3;
+  border-left:5px solid var(--ergo-red);
+}
+
+.result-item{
+  background:#fff7f7;
+  border-left:5px solid var(--ergo-red);
+  padding:15px;
+  margin:10px 0;
+}
+
+.hidden{
+  display:none;
+}
+
+.start{
+ text-align:center;
+}
+
+.start button{
+ margin-top:20px;
+ background:var(--ergo-red);
+ color:white;
+ border:none;
+ padding:15px 30px;
+ border-radius:10px;
+ font-size:1rem;
+ cursor:pointer;
+}
+
+.restart{
+  background:var(--ergo-red);
+  color:#fff;
+  border:none;
+  padding:12px 20px;
+  border-radius:10px;
+  margin-top:20px;
+  cursor:pointer;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>ERGOpracownik 2.0</h1>
+  <p>Ocena ergonomiczna stanowiska pracy</p>
+</header>
+
+<div class="container">
+
+<div id="startScreen" class="card start">
+<h2>Witaj</h2>
+<p>
+Wypełnij krótką ocenę stanowiska pracy.
+Po każdej odpowiedzi otrzymasz wskazówki ergonomiczne.
+</p>
+
+<button onclick="startAssessment()">
+Rozpocznij ocenę
+</button>
+</div>
+
+<div id="assessment" class="hidden">
+
+<div class="progress-wrapper">
+<div class="progress-bar" id="progress"></div>
+</div>
+
+<div class="card">
+
+<p id="counter"></p>
+
+<div id="question" class="question"></div>
+
+<div class="buttons">
+<button class="btn btn-yes" onclick="answer(true)">
+TAK
+</button>
+
+<button class="btn btn-no" onclick="answer(false)">
+NIE
+</button>
+</div>
+
+<div id="feedback" class="feedback"></div>
+
+</div>
+
+</div>
+
+<div id="results" class="hidden card">
+
+<h2>Plan poprawy ergonomii</h2>
+
+<div id="recommendations"></div>
+
+<button class="restart" onclick="location.reload()">
+Wykonaj ocenę ponownie
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+const questions = [
+
+{
+text:"Czy górna krawędź monitora znajduje się na wysokości oczu?",
+tip:"Podnieś monitor tak, aby górna krawędź ekranu była na wysokości oczu."
+},
+
+{
+text:"Czy monitor znajduje się w odległości około 60–70 cm od oczu?",
+tip:"Ustaw monitor w odległości wyciągniętej ręki."
+},
+
+{
+text:"Czy ekran znajduje się bezpośrednio przed Tobą?",
+tip:"Przestaw monitor centralnie względem ciała."
+},
+
+{
+text:"Czy stopy opierają się swobodnie o podłogę?",
+tip:"Użyj podnóżka lub wyreguluj wysokość krzesła."
+},
+
+{
+text:"Czy kolana tworzą kąt około 90°?",
+tip:"Dostosuj wysokość siedziska."
+},
+
+{
+text:"Czy przedramiona spoczywają swobodnie podczas pracy?",
+tip:"Dostosuj wysokość blatu lub podłokietników."
+},
+
+{
+text:"Czy nadgarstki pozostają w neutralnej pozycji?",
+tip:"Przesuń klawiaturę bliżej krawędzi biurka."
+},
+
+{
+text:"Czy korzystasz z zewnętrznej klawiatury przy laptopie?",
+tip:"Przy pracy powyżej 1 godziny używaj klawiatury zewnętrznej."
+},
+
+{
+text:"Czy korzystasz z myszki ustawionej blisko klawiatury?",
+tip:"Przesuń mysz bliżej ciała."
+},
+
+{
+text:"Czy wykonujesz krótkie przerwy co godzinę?",
+tip:"Wprowadź 5-minutową przerwę po każdej godzinie pracy."
+},
+
+{
+text:"Czy zmieniasz pozycję podczas pracy?",
+tip:"Regularnie wstawaj i zmieniaj pozycję."
+},
+
+{
+text:"Czy miejsce pracy jest odpowiednio oświetlone?",
+tip:"Ustaw monitor bokiem do okna i zapewnij dodatkowe oświetlenie."
+}
+
+];
+
+let current=0;
+let recommendations=[];
+
+function startAssessment(){
+document.getElementById('startScreen').classList.add('hidden');
+document.getElementById('assessment').classList.remove('hidden');
+loadQuestion();
+}
+
+function loadQuestion(){
+
+let q=questions[current];
+
+document.getElementById('question').innerText=q.text;
+
+document.getElementById('counter').innerText=
+"Pytanie "+(current+1)+" z "+questions.length;
+
+document.getElementById('feedback').className='feedback';
+
+document.getElementById('feedback').innerHTML='';
+
+document.getElementById('progress').style.width=
+((current)/questions.length*100)+'%';
+}
+
+function answer(isYes){
+
+const feedback=document.getElementById('feedback');
+feedback.classList.add('show');
+
+if(isYes){
+
+feedback.classList.add('good');
+feedback.innerHTML=
+'✅ Prawidłowo';
+
+}else{
+
+feedback.classList.add('bad');
+feedback.innerHTML=
+'⚠️ '+questions[current].tip;
+
+recommendations.push({
+question:questions[current].text,
+tip:questions[current].tip
+});
+}
+
+setTimeout(()=>{
+
+current++;
+
+if(current<questions.length){
+
+loadQuestion();
+
+}else{
+
+showResults();
+
+}
+
+},1200);
+
+}
+
+function showResults(){
+
+document.getElementById('assessment').classList.add('hidden');
+
+document.getElementById('results').classList.remove('hidden');
+
+let html='';
+
+if(recommendations.length===0){
+
+html=`
+<div class="result-item">
+✅ Nie wykryto obszarów wymagających poprawy.
+</div>`;
+
+}else{
+
+recommendations.forEach(item=>{
+
+html+=`
+<div class="result-item">
+<b>${item.question}</b><br><br>
+${item.tip}
+</div>
+`;
+
+});
+
+localStorage.setItem(
+'ergoAssessment',
+JSON.stringify(recommendations)
+);
+
+}
+
+document.getElementById('recommendations').innerHTML=html;
+}
+
+</script>
+
+</body>
+</html>
