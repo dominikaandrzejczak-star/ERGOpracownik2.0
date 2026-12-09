@@ -447,6 +447,18 @@ let recommendations = [];
 
 function startAssessment(){
 
+ alert("start działa");
+
+ document.getElementById('startScreen')
+ .classList.add('hidden');
+
+ document.getElementById('assessment')
+ .classList.remove('hidden');
+
+ loadQuestion();
+
+}
+
  document.getElementById('startScreen')
  .classList.add('hidden');
 
