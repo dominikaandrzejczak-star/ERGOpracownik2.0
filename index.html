@@ -133,7 +133,7 @@ header h1{
 }
 
 </style>
-
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 </head>
 
 <body>
@@ -600,8 +600,24 @@ function showResults(){
  }
 
  html += `
- <button
- onclick="location.reload()"
+ html += `
+<button
+onclick="downloadPDF()"
+style="
+margin-top:20px;
+margin-right:10px;
+background:#2e7d32;
+color:white;
+border:none;
+padding:15px 25px;
+border-radius:10px;
+cursor:pointer;
+">
+
+📄 Pobierz raport PDF
+
+</button>
+`;
  style="
  margin-top:20px;
  background:#e31e24;
@@ -620,7 +636,76 @@ function showResults(){
  ).innerHTML = html;
 
 }
+function downloadPDF(){
 
+ const { jsPDF } = window.jspdf;
+
+ const doc = new jsPDF();
+
+ let y = 20;
+
+ doc.setFontSize(18);
+ doc.text(
+   "ERGOpracownik 2.0",
+   20,
+   y
+ );
+
+ y += 10;
+
+ doc.setFontSize(13);
+
+ doc.text(
+   "Raport oceny ergonomicznej stanowiska pracy",
+   20,
+   y
+ );
+
+ y += 15;
+
+ if(recommendations.length === 0){
+
+   doc.text(
+     "Nie wykryto obszarow wymagajacych poprawy.",
+     20,
+     y
+   );
+
+ }else{
+
+   recommendations.forEach((item,index)=>{
+
+      const tekst =
+      (index+1)+". " +
+      item.question +
+      " | " +
+      item.tip;
+
+      doc.text(
+         tekst,
+         20,
+         y,
+         {maxWidth:170}
+      );
+
+      y += 18;
+
+      if(y > 260){
+
+         doc.addPage();
+         y = 20;
+
+      }
+
+   });
+
+ }
+
+ doc.save(
+   "Raport_Ergonomia.pdf"
+ );
+
+}
 </script>
 
 </body>
