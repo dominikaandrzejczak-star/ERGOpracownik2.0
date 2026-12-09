@@ -656,7 +656,8 @@ Nowa ocena
  ).innerHTML = html;
 
 }
-function downloadPDF(){
+
+ function downloadPDF(){
 
  const { jsPDF } = window.jspdf;
 
@@ -664,66 +665,120 @@ function downloadPDF(){
 
  let y = 20;
 
- doc.setFontSize(18);
+ doc.setFillColor(227,30,36);
+ doc.rect(0,0,210,25,"F");
+
+ doc.setTextColor(255,255,255);
+ doc.setFontSize(20);
+ doc.text("ERGOpracownik 2.0",15,16);
+
+ y = 40;
+
+ doc.setTextColor(0,0,0);
+ doc.setFontSize(16);
+
  doc.text(
-   "ERGOpracownik 2.0",
-   20,
-   y
+ "Raport oceny ergonomicznej stanowiska pracy",
+ 15,
+ y
  );
 
- y += 10;
+ y += 12;
 
- doc.setFontSize(13);
+ doc.setFontSize(11);
 
  doc.text(
-   "Raport oceny ergonomicznej stanowiska pracy",
-   20,
-   y
+ "Data: " +
+ new Date().toLocaleDateString("pl-PL"),
+ 15,
+ y
  );
 
  y += 15;
 
- if(recommendations.length === 0){
+ if(recommendations.length===0){
+
+   doc.setTextColor(0,120,0);
 
    doc.text(
-     "Nie wykryto obszarow wymagajacych poprawy.",
-     20,
-     y
+   "Nie wykryto obszarów wymagających poprawy.",
+   15,
+   y
    );
 
  }else{
 
    recommendations.forEach((item,index)=>{
 
-      const tekst =
-      (index+1)+". " +
-      item.question +
-      " | " +
-      item.tip;
-
-      doc.text(
-         tekst,
-         20,
-         y,
-         {maxWidth:170}
-      );
-
-      y += 18;
-
-      if(y > 260){
+      if(y>250){
 
          doc.addPage();
-         y = 20;
+         y=20;
 
       }
+
+      doc.setFillColor(245,245,245);
+
+      doc.rect(
+         10,
+         y-5,
+         190,
+         22,
+         "F"
+      );
+
+      doc.setTextColor(227,30,36);
+      doc.setFontSize(12);
+
+      doc.text(
+      item.section,
+      15,
+      y+2
+      );
+
+      y += 7;
+
+      doc.setTextColor(0,0,0);
+
+      doc.setFontSize(10);
+
+      const question =
+      doc.splitTextToSize(
+      item.question,
+      170
+      );
+
+      doc.text(
+      question,
+      15,
+      y+4
+      );
+
+      y += question.length*5;
+
+      doc.setTextColor(40,100,40);
+
+      const tip =
+      doc.splitTextToSize(
+      "Zalecenie: " + item.tip,
+      170
+      );
+
+      doc.text(
+      tip,
+      15,
+      y+4
+      );
+
+      y += tip.length*6 + 10;
 
    });
 
  }
 
- doc.save(
-   "Raport_Ergonomia.pdf"
- );
+ doc.save("Raport_Ergonomii.pdf");
+
+}
 
 }
 </script>
