@@ -42,10 +42,6 @@ header h1{
  margin-bottom:8px;
 }
 
-header p{
- opacity:.9;
-}
-
 .container{
  max-width:1000px;
  margin:auto;
@@ -65,41 +61,34 @@ header p{
 }
 
 .start-screen button{
- background:var(--primary);
+ background:#e31e24;
  color:white;
  border:none;
  padding:15px 35px;
  border-radius:10px;
  cursor:pointer;
- font-size:1rem;
  margin-top:20px;
 }
 
 .progress-wrapper{
  width:100%;
- background:#ddd;
  height:15px;
- border-radius:30px;
+ background:#ddd;
+ border-radius:50px;
  overflow:hidden;
  margin-bottom:20px;
 }
 
 .progress{
  width:0%;
+ background:#e31e24;
  height:100%;
- background:var(--primary);
- transition:.4s ease;
 }
 
 .section-title{
- color:var(--primary);
+ color:#e31e24;
  margin-bottom:10px;
  font-weight:600;
-}
-
-.question-counter{
- color:#666;
- margin-bottom:10px;
 }
 
 .question-text{
@@ -111,17 +100,14 @@ header p{
 .answer-buttons{
  display:flex;
  gap:15px;
- flex-wrap:wrap;
 }
 
 .answer-buttons button{
  flex:1;
- min-width:150px;
  border:none;
  padding:14px;
  border-radius:10px;
  cursor:pointer;
- font-size:1rem;
 }
 
 .yes{
@@ -134,242 +120,22 @@ header p{
  color:white;
 }
 
-.feedback{
- margin-top:20px;
- padding:16px;
- border-radius:10px;
- display:none;
-}
-
-.feedback.good{
- display:block;
- background:#e8f5e9;
-}
-
-.feedback.bad{
- display:block;
- background:#fff0f0;
- border-left:5px solid #e31e24;
-}
-
 .hidden{
  display:none;
 }
 
 .result-box{
  background:#fff7f7;
- border-left:5px solid var(--primary);
+ border-left:5px solid #e31e24;
  padding:15px;
  margin-bottom:10px;
  border-radius:8px;
 }
 
-footer{
- text-align:center;
- padding:15px;
- color:#999;
-}
-
 </style>
 
 </head>
-<script>
 
-const questions = [
-
-/* KRZESŁO */
-
-{
-section:"Krzesło",
-question:"Czy krzesło ma wystarczającą regulację wysokości siedziska?",
-tip:"Zakres regulacji powinien wynosić minimum 40–50 cm i umożliwiać ustawienie stóp na podłodze oraz łokci na wysokości klawiatury."
-},
-
-{
-section:"Krzesło",
-question:"Czy krzesło ma regulację wysokości oparcia?",
-tip:"Oparcie powinno podpierać odcinek lędźwiowy kręgosłupa. Jeśli nie ma regulacji, rozważ wymianę krzesła."
-},
-
-{
-section:"Krzesło",
-question:"Czy krzesło ma regulację kąta odchylenia oparcia?",
-tip:"Możliwość odchylenia pozwala zmieniać pozycję podczas pracy i zmniejsza obciążenie kręgosłupa."
-},
-
-{
-section:"Krzesło",
-question:"Czy siedzisko i oparcie są odpowiednio wyprofilowane?",
-tip:"Siedzisko nie powinno uciskać dołu podkolanowego, a plecy powinny wygodnie opierać się o oparcie."
-},
-
-{
-section:"Krzesło",
-question:"Czy krzesło ma regulowane podłokietniki?",
-tip:"Jeżeli nie posiada regulowanych podłokietników, rozważ wymianę krzesła."
-},
-
-/* BIURKO */
-
-{
-section:"Biurko",
-question:"Czy powierzchnia blatu jest wystarczająca do ustawienia sprzętu i pracy biurowej?",
-tip:"Minimalna wolna powierzchnia blatu to około 100 x 80 cm. Głębokość powinna wynosić minimum 70 cm."
-},
-
-{
-section:"Biurko",
-question:"Czy pod biurkiem jest wystarczająco dużo miejsca na nogi?",
-tip:"Usuń kosze, pudełka, przewody i inne przeszkody ograniczające przestrzeń."
-},
-
-{
-section:"Biurko",
-question:"Czy klawiatura znajduje się na poziomie łokci?",
-tip:"Wyreguluj wysokość biurka lub krzesła. Rozważ model z regulacją wysokości."
-},
-
-{
-section:"Biurko",
-question:"Czy zapewnione jest podparcie przedramion?",
-tip:"Podłokietniki powinny znajdować się na wysokości blatu. Przesuń klawiaturę i mysz bliżej ciała."
-},
-
-{
-section:"Biurko",
-question:"Czy możesz swobodnie odsunąć krzesło i wygodnie usiąść oraz wstać?",
-tip:"Usuń przeszkody wokół stanowiska i pozostaw minimum 60–80 cm wolnej przestrzeni za krzesłem."
-},
-
-{
-section:"Biurko",
-question:"Czy monitor znajduje się bezpośrednio przed Tobą?",
-tip:"Monitor ustaw centralnie. Przy dwóch monitorach główny powinien znajdować się dokładnie przed użytkownikiem."
-},
-
-/* MONITOR */
-
-{
-section:"Monitor",
-question:"Czy obraz na monitorze jest czytelny i odpowiednio ustawiony?",
-tip:"Dostosuj kontrast, jasność, rozdzielczość i wielkość czcionki. Unikaj odblasków."
-},
-
-{
-section:"Monitor",
-question:"Czy ekran monitora znajduje się w odległości 60–70 cm od oczu?",
-tip:"Monitor powinien znajdować się mniej więcej na długość wyciągniętej ręki."
-},
-
-{
-section:"Monitor",
-question:"Czy górna krawędź monitora znajduje się na wysokości oczu lub nieco poniżej?",
-tip:"Środek ekranu powinien znajdować się około 15–25 stopni poniżej poziomu oczu."
-},
-
-{
-section:"Monitor",
-question:"Czy stanowisko wyposażone jest w oddzielną klawiaturę?",
-tip:"Przy pracy na laptopie stosuj zewnętrzną klawiaturę i mysz."
-},
-
-/* URZĄDZENIA */
-
-{
-section:"Klawiatura i urządzenia",
-question:"Czy klawiatura znajduje się na wysokości łokci?",
-tip:"Łokcie powinny tworzyć kąt około 90 stopni i znajdować się na wysokości klawiatury."
-},
-
-{
-section:"Klawiatura i urządzenia",
-question:"Czy stanowisko wyposażone jest w wygodną mysz komputerową?",
-tip:"Dobierz mysz do wielkości dłoni. Rozważ mysz pionową lub podkładkę pod nadgarstek."
-},
-
-{
-section:"Klawiatura i urządzenia",
-question:"Czy podczas pracy na laptopie korzystasz z podstawki lub monitora?",
-tip:"Podnieś ekran laptopa do wysokości oczu i używaj oddzielnej klawiatury."
-},
-
-{
-section:"Klawiatura i urządzenia",
-question:"Czy korzystasz ze słuchawek podczas długich rozmów telefonicznych?",
-tip:"Nie przytrzymuj telefonu barkiem. Używaj słuchawek przewodowych lub bezprzewodowych."
-},
-
-{
-section:"Klawiatura i urządzenia",
-question:"Czy masz możliwość korzystania z podnóżka?",
-tip:"Jeżeli stopy nie sięgają podłogi, zastosuj podnóżek."
-},
-
-/* ORGANIZACJA PRACY */
-
-{
-section:"Organizacja pracy",
-question:"Czy praca siedząca trwa krócej niż 6 godzin dziennie?",
-tip:"Wprowadzaj zmiany pozycji i elementy pracy stojącej."
-},
-
-{
-section:"Organizacja pracy",
-question:"Czy możesz robić regularne przerwy lub zmieniać pozycję?",
-tip:"Planuj 5–10 minut przerwy na każdą godzinę pracy."
-},
-
-{
-section:"Organizacja pracy",
-question:"Czy możesz przyjmować wyprostowaną i nieskręconą pozycję ciała?",
-tip:"Monitor, klawiatura i mysz powinny być ustawione centralnie."
-},
-
-{
-section:"Organizacja pracy",
-question:"Czy ramiona są rozluźnione, a plecy podparte przez oparcie?",
-tip:"Wyreguluj podłokietniki i zapewnij podparcie odcinka lędźwiowego."
-},
-
-{
-section:"Organizacja pracy",
-question:"Czy wiesz, jak regulować swoje krzesło i robisz to w razie potrzeby?",
-tip:"Sprawdź wszystkie mechanizmy regulacyjne i dostosuj je do siebie."
-},
-
-{
-section:"Organizacja pracy",
-question:"Czy robisz przerwy około 5 minut na każdą godzinę pracy?",
-tip:"Ustaw przypomnienia i wykonuj krótkie ćwiczenia rozciągające."
-},
-
-{
-section:"Organizacja pracy",
-question:"Czy wykonujesz wszystkie zadania w godzinach pracy bez nadgodzin?",
-tip:"Przeanalizuj zakres obowiązków i priorytety razem z przełożonym."
-},
-
-{
-section:"Organizacja pracy",
-question:"Czy liczba zadań pozwala pracować bez stałej presji czasu?",
-tip:"Ustal priorytety i realistyczne terminy realizacji zadań."
-},
-
-{
-section:"Organizacja pracy",
-question:"Czy istnieje możliwość wymiany informacji w zespole?",
-tip:"Wprowadź regularne spotkania i ustal zasady komunikacji."
-},
-
-{
-section:"Organizacja pracy",
-question:"Czy wsparcie przełożonego jest wystarczające?",
-tip:"Regularnie omawiaj trudności, potrzeby oraz postępy w pracy."
-}
-
-];
-
-</script>
 <body>
 
 <header>
@@ -377,24 +143,26 @@ tip:"Regularnie omawiaj trudności, potrzeby oraz postępy w pracy."
 <h1>ERGOpracownik 2.0</h1>
 
 <p>
-Ergonomiczna ocena stanowiska pracy
+Ocena stanowiska pracy
 </p>
 
 </header>
 
 <div class="container">
 
-<div id="startScreen" class="card start-screen">
+<div id="startScreen"
+class="card start-screen">
 
-<h2>Ocena stanowiska pracy</h2>
+<h2>
+Ocena ergonomiczna stanowiska pracy
+</h2>
 
 <br>
 
 <p>
 
-Wypełnij checklistę ergonomii opracowaną na podstawie materiałów
-<Centralny Instytut Ochrony Pracy – PIB>. Następnie otrzymasz
-indywidualny plan poprawy ergonomii.
+Wypełnij checklistę ergonomiczną
+opracowaną na podstawie materiałów CIOP-PIB.
 
 </p>
 
@@ -406,11 +174,15 @@ Rozpocznij ocenę
 
 </div>
 
-<div id="assessment" class="hidden">
+<div id="assessment"
+class="hidden">
 
 <div class="progress-wrapper">
 
-<div id="progressBar" class="progress"></div>
+<div id="progressBar"
+class="progress">
+
+</div>
 
 </div>
 
@@ -418,31 +190,38 @@ Rozpocznij ocenę
 
 <div id="sectionTitle"
 class="section-title">
+
 Sekcja
+
 </div>
 
-<div id="counter"
-class="question-counter">
+<div id="counter">
+
 Pytanie
+
 </div>
+
+<br>
 
 <div id="question"
 class="question-text">
+
 Treść pytania
+
 </div>
 
 <div class="answer-buttons">
 
-<button class="yes"
-
+<button
+class="yes"
 onclick="answer(true)">
 
 TAK
 
 </button>
 
-<button class="no"
-
+<button
+class="no"
 onclick="answer(false)">
 
 NIE
@@ -451,8 +230,8 @@ NIE
 
 </div>
 
-<div id="feedback"
-class="feedback">
+<div id="feedback">
+
 </div>
 
 </div>
@@ -460,13 +239,10 @@ class="feedback">
 </div>
 
 <div id="results"
-
 class="hidden card">
 
 <h2>
-
-Twój plan poprawy ergonomii
-
+Plan poprawy ergonomii
 </h2>
 
 <br>
@@ -475,28 +251,197 @@ Twój plan poprawy ergonomii
 
 </div>
 
-<button
-onclick="restartAssessment()"
-style="
-background:#e31e24;
-color:white;
-border:none;
-padding:15px 25px;
-border-radius:10px;
-cursor:pointer;
-margin-top:20px;
-">
-
-Nowa ocena
-
-</button>
-
 </div>
 
 </div>
 
-<footer>
+<script>
 
-ERGOpracownik 2.0
+const questions = [
 
-</footer>
+{
+section:"Krzesło",
+question:"Czy krzesło ma wystarczającą regulację wysokości siedziska?",
+tip:"Zakres regulacji powinien wynosić minimum 40-50 cm."
+},
+
+{
+section:"Krzesło",
+question:"Czy krzesło ma regulację wysokości oparcia?",
+tip:"Oparcie powinno podpierać odcinek lędźwiowy."
+},
+
+{
+section:"Krzesło",
+question:"Czy krzesło ma regulację kąta odchylenia oparcia?",
+tip:"Zapewnij możliwość zmiany kąta oparcia."
+},
+
+{
+section:"Krzesło",
+question:"Czy siedzisko i oparcie są odpowiednio wyprofilowane?",
+tip:"Dopasuj krzesło do budowy ciała użytkownika."
+},
+
+{
+section:"Krzesło",
+question:"Czy krzesło ma regulowane podłokietniki?",
+tip:"Podłokietniki powinny umożliwiać podparcie przedramion."
+},
+
+{
+section:"Biurko",
+question:"Czy powierzchnia biurka jest wystarczająca?",
+tip:"Zapewnij odpowiednią głębokość i szerokość blatu."
+},
+
+{
+section:"Biurko",
+question:"Czy pod biurkiem jest odpowiednio dużo miejsca na nogi?",
+tip:"Usuń przeszkody ograniczające przestrzeń."
+},
+
+{
+section:"Biurko",
+question:"Czy klawiatura znajduje się na poziomie łokci?",
+tip:"Dostosuj wysokość biurka lub krzesła."
+},
+
+{
+section:"Biurko",
+question:"Czy zapewnione jest podparcie przedramion?",
+tip:"Wykorzystaj podłokietniki lub blat."
+},
+
+{
+section:"Biurko",
+question:"Czy można wygodnie usiąść i wstać od biurka?",
+tip:"Zapewnij wolną przestrzeń wokół stanowiska."
+},
+
+{
+section:"Biurko",
+question:"Czy monitor znajduje się bezpośrednio przed użytkownikiem?",
+tip:"Ustaw monitor centralnie względem ciała."
+},
+
+{
+section:"Monitor",
+question:"Czy obraz monitora jest czytelny?",
+tip:"Dostosuj jasność, kontrast i rozdzielczość."
+},
+
+{
+section:"Monitor",
+question:"Czy ekran monitora znajduje się 60-70 cm od oczu?",
+tip:"Monitor powinien znajdować się na długość wyciągniętej ręki."
+},
+
+{
+section:"Monitor",
+question:"Czy górna krawędź monitora jest na wysokości oczu?",
+tip:"Podnieś monitor lub zastosuj podstawkę."
+},
+
+{
+section:"Monitor",
+question:"Czy stosowana jest oddzielna klawiatura?",
+tip:"Przy pracy na laptopie używaj zewnętrznej klawiatury."
+},
+
+{
+section:"Klawiatura i urządzenia",
+question:"Czy klawiatura znajduje się na poziomie łokci?",
+tip:"Dostosuj wysokość stanowiska."
+},
+
+{
+section:"Klawiatura i urządzenia",
+question:"Czy używana jest wygodna mysz komputerowa?",
+tip:"Dobierz mysz odpowiednią do dłoni."
+},
+
+{
+section:"Klawiatura i urządzenia",
+question:"Czy laptop znajduje się na podstawce lub jest podłączony do monitora?",
+tip:"Podnieś ekran laptopa do wysokości wzroku."
+},
+
+{
+section:"Klawiatura i urządzenia",
+question:"Czy używasz słuchawek podczas długich rozmów?",
+tip:"Unikaj przytrzymywania telefonu barkiem."
+},
+
+{
+section:"Klawiatura i urządzenia",
+question:"Czy masz możliwość korzystania z podnóżka?",
+tip:"Stosuj podnóżek gdy stopy nie opierają się o podłogę."
+},
+
+{
+section:"Organizacja pracy",
+question:"Czy praca siedząca trwa krócej niż 6 godzin dziennie?",
+tip:"Zmieniaj pozycję i wstawaj regularnie."
+},
+
+{
+section:"Organizacja pracy",
+question:"Czy wykonujesz regularne przerwy?",
+tip:"Rób 5 minut przerwy co godzinę."
+},
+
+{
+section:"Organizacja pracy",
+question:"Czy podczas pracy zachowujesz wyprostowaną pozycję ciała?",
+tip:"Monitor i klawiatura powinny być ustawione centralnie."
+},
+
+{
+section:"Organizacja pracy",
+question:"Czy plecy są podparte podczas pracy?",
+tip:"Wyreguluj podparcie lędźwiowe."
+},
+
+{
+section:"Organizacja pracy",
+question:"Czy potrafisz prawidłowo regulować krzesło?",
+tip:"Zapoznaj się z funkcjami regulacji."
+},
+
+{
+section:"Organizacja pracy",
+question:"Czy wykonujesz krótkie ćwiczenia rozciągające?",
+tip:"Rozciągaj szyję, barki i nadgarstki."
+},
+
+{
+section:"Organizacja pracy",
+question:"Czy zwykle kończysz pracę w podstawowym czasie pracy?",
+tip:"Ogranicz nadgodziny."
+},
+
+{
+section:"Organizacja pracy",
+question:"Czy liczba zadań nie powoduje stałej presji czasu?",
+tip:"Ustal priorytety pracy."
+},
+
+{
+section:"Organizacja pracy",
+question:"Czy masz możliwość wymiany informacji w zespole?",
+tip:"Korzystaj z regularnych spotkań zespołowych."
+},
+
+{
+section:"Organizacja pracy",
+question:"Czy otrzymujesz wystarczające wsparcie przełożonego?",
+tip:"Regularnie omawiaj potrzeby i problemy."
+}
+
+];
+
+</script>
+
+</body>
+</html>
