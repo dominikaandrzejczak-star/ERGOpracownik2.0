@@ -618,18 +618,38 @@ cursor:pointer;
 
 </button>
 `;
- style="
- margin-top:20px;
- background:#e31e24;
- color:white;
- border:none;
- padding:15px 25px;
- border-radius:10px;
- cursor:pointer;
- ">
- Nowa ocena
- </button>
- `;
+html += `
+<button
+onclick="downloadPDF()"
+style="
+margin-top:20px;
+margin-right:10px;
+background:#2e7d32;
+color:white;
+border:none;
+padding:15px 25px;
+border-radius:10px;
+cursor:pointer;
+">
+📄 Pobierz raport PDF
+</button>
+`;
+
+html += `
+<button
+onclick="location.reload()"
+style="
+margin-top:20px;
+background:#e31e24;
+color:white;
+border:none;
+padding:15px 25px;
+border-radius:10px;
+cursor:pointer;
+">
+Nowa ocena
+</button>
+`;
 
  document.getElementById(
  'recommendations'
