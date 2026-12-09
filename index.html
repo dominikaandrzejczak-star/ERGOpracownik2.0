@@ -437,9 +437,189 @@ tip:"Korzystaj z regularnych spotkań zespołowych."
 section:"Organizacja pracy",
 question:"Czy otrzymujesz wystarczające wsparcie przełożonego?",
 tip:"Regularnie omawiaj potrzeby i problemy."
+];
+</script>
+
+<script>
+
+let currentQuestion = 0;
+let recommendations = [];
+
+function startAssessment(){
+
+ document.getElementById('startScreen')
+ .classList.add('hidden');
+
+ document.getElementById('assessment')
+ .classList.remove('hidden');
+
+ loadQuestion();
 }
 
-];
+function loadQuestion(){
+
+ const q =
+ questions[currentQuestion];
+
+ document.getElementById('sectionTitle')
+ .innerHTML =
+ 'Sekcja: ' + q.section;
+
+ document.getElementById('counter')
+ .innerHTML =
+ 'Pytanie ' +
+ (currentQuestion+1) +
+ ' z ' +
+ questions.length;
+
+ document.getElementById('question')
+ .innerHTML =
+ q.question;
+
+ document.getElementById('feedback')
+ .innerHTML = '';
+
+ updateProgress();
+}
+
+function updateProgress(){
+
+ let percent =
+ (currentQuestion /
+ questions.length) * 100;
+
+ document.getElementById('progressBar')
+ .style.width =
+ percent + '%';
+}
+
+function answer(isYes){
+
+ const feedback =
+ document.getElementById('feedback');
+
+ if(isYes){
+
+   feedback.innerHTML =
+   `<div style="
+   margin-top:20px;
+   background:#e8f5e9;
+   padding:15px;
+   border-radius:10px;
+   ">
+   ✅ Prawidłowo
+   </div>`;
+
+ }else{
+
+   feedback.innerHTML =
+   `<div style="
+   margin-top:20px;
+   background:#fff0f0;
+   border-left:4px solid #e31e24;
+   padding:15px;
+   border-radius:10px;
+   ">
+   ⚠️ ${questions[currentQuestion].tip}
+   </div>`;
+
+   recommendations.push({
+      section:
+      questions[currentQuestion].section,
+
+      question:
+      questions[currentQuestion].question,
+
+      tip:
+      questions[currentQuestion].tip
+   });
+ }
+
+ setTimeout(()=>{
+
+   currentQuestion++;
+
+   if(
+      currentQuestion <
+      questions.length
+   ){
+
+      loadQuestion();
+
+   }else{
+
+      showResults();
+
+   }
+
+ },1500);
+
+}
+
+function showResults(){
+
+ document.getElementById('assessment')
+ .classList.add('hidden');
+
+ document.getElementById('results')
+ .classList.remove('hidden');
+
+ let html = '';
+
+ if(recommendations.length===0){
+
+   html += `
+   <div class="result-box">
+   ✅ Nie wykryto problemów ergonomicznych.
+   </div>
+   `;
+
+ }else{
+
+   recommendations.forEach(item=>{
+
+      html += `
+      <div class="result-box">
+
+      <strong>
+      ${item.section}
+      </strong>
+
+      <br><br>
+
+      ${item.question}
+
+      <br><br>
+
+      ➜ ${item.tip}
+
+      </div>
+      `;
+   });
+
+ }
+
+ html += `
+ <button
+ onclick="location.reload()"
+ style="
+ margin-top:20px;
+ background:#e31e24;
+ color:white;
+ border:none;
+ padding:15px 25px;
+ border-radius:10px;
+ cursor:pointer;
+ ">
+ Nowa ocena
+ </button>
+ `;
+
+ document.getElementById(
+ 'recommendations'
+ ).innerHTML = html;
+
+}
 
 </script>
 
