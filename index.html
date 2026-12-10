@@ -169,7 +169,9 @@ opracowaną na podstawie materiałów CIOP-PIB.
 <button onclick="startAssessment()">
 Rozpocznij ocenę
 </button>
-
+<button onclick="showExercises()">
+Ćwiczenia ergonomiczne
+</button>
 </div>
 
 <div id="assessment"
@@ -235,7 +237,21 @@ NIE
 </div>
 
 </div>
+<div id="exerciseScreen" class="hidden">
 
+<div class="card">
+
+<h2>Ćwiczenia ergonomiczne</h2>
+
+<div id="exerciseList"></div>
+
+<button onclick="backToHome()">
+Powrót
+</button>
+
+</div>
+
+</div>
 <div id="results"
 class="hidden card">
 
@@ -438,6 +454,50 @@ tip:"Regularnie omawiaj potrzeby i problemy."
 }
 
 ];
+const exercises = [
+  {
+    id:1,
+    name:"Skręty głowy w bok",
+    bodyPart:"Szyja i kark",
+    difficulty:"łatwe",
+    duration:30,
+    instructions:[
+      "Usiądź lub stań prosto.",
+      "Rozluźnij barki.",
+      "Powoli obróć głowę w prawo.",
+      "Przytrzymaj 2 sekundy.",
+      "Wróć do pozycji wyjściowej.",
+      "Powtórz w lewo."
+    ]
+  },
+  {
+    id:2,
+    name:"Skłony głowy do barku",
+    bodyPart:"Szyja i kark",
+    difficulty:"łatwe",
+    duration:30,
+    instructions:[
+      "Usiądź prosto.",
+      "Przybliż ucho do barku.",
+      "Nie unoś barków.",
+      "Przytrzymaj 2 sekundy.",
+      "Wróć do pozycji wyjściowej.",
+      "Powtórz na drugą stronę."
+    ]
+  },
+  {
+    id:3,
+    name:"Zgięcie i wyprost głowy",
+    bodyPart:"Szyja i kark",
+    difficulty:"łatwe",
+    duration:30,
+    instructions:[
+      "Opuść brodę do mostka.",
+      "Powoli unieś głowę.",
+      "Skieruj wzrok ku górze."
+    ]
+  }
+];
 </script>
 
 <script>
@@ -556,7 +616,58 @@ function answer(isYes){
  },1500);
 
 }
+function showExercises(){
 
+ document.getElementById('startScreen')
+ .classList.add('hidden');
+
+ document.getElementById('exerciseScreen')
+ .classList.remove('hidden');
+
+ let html='';
+
+ exercises.forEach(ex=>{
+
+ html += `
+ <div class="result-box">
+
+ <h3>${ex.name}</h3>
+
+ <p>
+ Partia ciała:
+ ${ex.bodyPart}
+ </p>
+
+ <p>
+ Czas:
+ ${ex.duration} sek.
+ </p>
+
+ <ul>
+ ${ex.instructions.map(
+ step => `<li>${step}</li>`
+ ).join("")}
+ </ul>
+
+ </div>
+ `;
+ });
+
+ document.getElementById(
+ 'exerciseList'
+ ).innerHTML = html;
+}
+
+function backToHome(){
+
+ document.getElementById(
+ 'exerciseScreen'
+ ).classList.add('hidden');
+
+ document.getElementById(
+ 'startScreen'
+ ).classList.remove('hidden');
+}
 function showResults(){
 
  document.getElementById('assessment')
