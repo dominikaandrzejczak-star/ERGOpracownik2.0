@@ -157,9 +157,11 @@ header h1{
 .info-card{
  background:#f8f9fa;
  border-left:5px solid #e31e24;
- padding:20px;
+ padding:25px;
  margin-top:20px;
  border-radius:12px;
+ width:100%;
+ max-width:none;
 }
 
 .info-card ul{
@@ -431,8 +433,7 @@ Laptop
 <span class="tile-icon">📱</span>
 Telefon
 </div>
-
-</button>
+</div>
 
 <br><br>
 
@@ -1445,12 +1446,8 @@ if(type==='phone'){
 
 
 document.getElementById(
- 'workstationContent'
-).innerHTML = `
-<div class="card">
-${html}
-</div>
-`;
+'workstationContent'
+).innerHTML = html;
 
 }
 </script>
