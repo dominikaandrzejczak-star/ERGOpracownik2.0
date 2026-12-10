@@ -131,6 +131,35 @@ header h1{
  margin-bottom:10px;
  border-radius:8px;
 }
+.tiles{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+ gap:15px;
+ margin-top:20px;
+}
+
+.tile{
+ background:white;
+ border:2px solid #e31e24;
+ border-radius:15px;
+ padding:20px;
+ cursor:pointer;
+ text-align:center;
+ transition:0.3s;
+ font-weight:bold;
+}
+
+.tile:hover{
+ background:#e31e24;
+ color:white;
+ transform:translateY(-3px);
+}
+
+.tile-icon{
+ font-size:36px;
+ display:block;
+ margin-bottom:10px;
+}
 .modules-container{
  display:flex;
  gap:20px;
@@ -360,28 +389,38 @@ Wybierz element stanowiska pracy:
 
 <br>
 
-<button onclick="showSection('monitor')">
-🖥️ Monitor
-</button>
+<div class="tiles">
 
-<button onclick="showSection('chair')">
-🪑 Krzesło
-</button>
+<div class="tile" onclick="showSection('monitor')">
+<span class="tile-icon">🖥️</span>
+Monitor
+</div>
 
-<button onclick="showSection('desk')">
-📏 Biurko
-</button>
+<div class="tile" onclick="showSection('chair')">
+<span class="tile-icon">🪑</span>
+Krzesło
+</div>
 
-<button onclick="showSection('keyboard')">
-⌨️ Klawiatura i mysz
-</button>
+<div class="tile" onclick="showSection('desk')">
+<span class="tile-icon">📏</span>
+Biurko
+</div>
 
-<button onclick="showSection('laptop')">
-💻 Laptop
-</button>
+<div class="tile" onclick="showSection('keyboard')">
+<span class="tile-icon">⌨️</span>
+Klawiatura i mysz
+</div>
 
-<button onclick="showSection('phone')">
-📱 Telefon
+<div class="tile" onclick="showSection('laptop')">
+<span class="tile-icon">💻</span>
+Laptop
+</div>
+
+<div class="tile" onclick="showSection('phone')">
+<span class="tile-icon">📱</span>
+Telefon
+</div>
+
 </button>
 
 <br><br>
