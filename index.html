@@ -1056,12 +1056,13 @@ function showResults(){
 
  }
 
-
 html += `
+
 <button
 onclick="location.reload()"
 style="
 margin-top:20px;
+margin-right:10px;
 background:#e31e24;
 color:white;
 border:none;
@@ -1071,6 +1072,21 @@ cursor:pointer;
 ">
 Nowa ocena
 </button>
+
+<button
+onclick="backToMenu()"
+style="
+margin-top:20px;
+background:#4b5563;
+color:white;
+border:none;
+padding:15px 25px;
+border-radius:10px;
+cursor:pointer;
+">
+Powrót do strony głównej
+</button>
+
 `;
 
  document.getElementById(
@@ -1078,6 +1094,23 @@ Nowa ocena
  ).innerHTML = html;
 
 
+
+}
+function backToMenu(){
+
+ document.getElementById('results')
+ .classList.add('hidden');
+
+ document.getElementById('assessment')
+ .classList.add('hidden');
+
+ document.getElementById('exerciseScreen')
+ .classList.add('hidden');
+
+ document.getElementById('startScreen')
+ .classList.remove('hidden');
+
+ window.scrollTo(0,0);
 
 }
 </script>
