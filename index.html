@@ -350,6 +350,49 @@ Plan poprawy ergonomii
 </div>
 
 </div>
+<div id="workstation" class="hidden card">
+
+<h2>🖥️ Ustawienie stanowiska pracy</h2>
+
+<p>
+Wybierz element stanowiska pracy:
+</p>
+
+<br>
+
+<button onclick="showSection('monitor')">
+🖥️ Monitor
+</button>
+
+<button onclick="showSection('chair')">
+🪑 Krzesło
+</button>
+
+<button onclick="showSection('desk')">
+📏 Biurko
+</button>
+
+<button onclick="showSection('keyboard')">
+⌨️ Klawiatura i mysz
+</button>
+
+<button onclick="showSection('laptop')">
+💻 Laptop
+</button>
+
+<button onclick="showSection('phone')">
+📱 Telefon
+</button>
+
+<br><br>
+
+<div id="workstationContent"></div>
+
+<br>
+
+<button onclick="goHome()">
+⬅ Powrót
+</button>
 
 </div>
 
@@ -1215,6 +1258,50 @@ function backToMenu(){
  .classList.remove('hidden');
 
  window.scrollTo(0,0);
+
+}
+function showWorkstation(){
+
+ document.getElementById('startScreen')
+ .classList.add('hidden');
+
+ document.getElementById('workstation')
+ .classList.remove('hidden');
+
+}
+
+function goHome(){
+
+ document.getElementById('workstation')
+ .classList.add('hidden');
+
+ document.getElementById('startScreen')
+ .classList.remove('hidden');
+
+}
+
+function showSection(type){
+
+ let html = '';
+
+ if(type==='monitor'){
+
+  html = `
+  <h3>🖥️ Monitor</h3>
+
+  <ul>
+  <li>Odległość od oczu: 60-70 cm.</li>
+  <li>Górna krawędź monitora na wysokości oczu.</li>
+  <li>Monitor ustawiony centralnie przed użytkownikiem.</li>
+  <li>Unikaj odbić światła w ekranie.</li>
+  </ul>
+  `;
+
+ }
+
+ document.getElementById(
+ 'workstationContent'
+ ).innerHTML = html;
 
 }
 </script>
