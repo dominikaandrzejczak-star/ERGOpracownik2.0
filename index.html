@@ -131,7 +131,41 @@ header h1{
  margin-bottom:10px;
  border-radius:8px;
 }
+.modules-container{
+ display:flex;
+ gap:20px;
+ flex-wrap:wrap;
+ margin-top:30px;
+}
 
+.module-card{
+ flex:1;
+ min-width:300px;
+ background:white;
+ border-radius:15px;
+ padding:25px;
+ box-shadow:0 4px 12px rgba(0,0,0,.08);
+ text-align:left;
+}
+
+.module-card h3{
+ color:#e31e24;
+ margin-bottom:15px;
+}
+
+.module-card p{
+ margin-bottom:20px;
+ line-height:1.6;
+}
+
+.module-card button{
+ background:#e31e24;
+ color:white;
+ border:none;
+ padding:15px 25px;
+ border-radius:10px;
+ cursor:pointer;
+}
 </style>
 
 </head>
@@ -152,61 +186,41 @@ Ocena stanowiska pracy
 
 <div id="startScreen"
 class="card start-screen">
-
 <h2>
-Wybierz moduł
+Centrum ergonomii pracy
 </h2>
 
-<br>
-
-<div style="
-background:white;
-padding:25px;
-border:1px solid #e5e7eb;
-border-radius:15px;
-margin-bottom:20px;
-">
-
-<h3 style="color:#e31e24;">
-🖥️ Ocena stanowiska pracy
-</h3>
-
-<br>
-
-<p>
-Sprawdź ergonomię swojego stanowiska pracy
-i otrzymaj indywidualne zalecenia dotyczące
-organizacji miejsca pracy przy komputerze.
+<p style="margin-top:20px;">
+Wybierz moduł, z którego chcesz skorzystać.
 </p>
 
-<br>
+<div class="modules-container">
+
+<div class="module-card">
+
+<h3>
+🖥️ Audyt stanowiska pracy
+</h3>
+
+<p>
+Sprawdź ergonomię swojego stanowiska pracy i otrzymaj indywidualne zalecenia.
+</p>
 
 <button onclick="startAssessment()">
-Rozpocznij ocenę
+Rozpocznij audyt
 </button>
 
 </div>
 
-<div style="
-background:white;
-padding:25px;
-border:1px solid #e5e7eb;
-border-radius:15px;
-">
+<div class="module-card">
 
-<h3 style="color:#e31e24;">
-🤸 Ćwiczenia i mikroprzerwy
+<h3>
+🤸 Trening ergonomiczny
 </h3>
 
-<br>
-
 <p>
-Skorzystaj z bazy ćwiczeń wspierających
-kark, barki, plecy, nadgarstki, biodra
-i nogi podczas pracy biurowej.
+Ćwiczenia dla karku, barków, pleców, nadgarstków, bioder oraz nóg.
 </p>
-
-<br>
 
 <button onclick="showExercises()">
 Otwórz ćwiczenia
@@ -215,6 +229,7 @@ Otwórz ćwiczenia
 </div>
 
 </div>
+
 
 <h2>
 Ocena ergonomiczna stanowiska pracy
