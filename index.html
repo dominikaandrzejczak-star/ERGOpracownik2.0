@@ -846,6 +846,21 @@ const exercises = [
   "Wykonuj swobodne ruchy ramion."
  ]
 }
+,
+{
+ id:26,
+ name:"Zasada 20-20-20",
+ bodyPart:"Oczy",
+ difficulty:"łatwe",
+ duration:20,
+ instructions:[
+  "Oderwij wzrok od monitora.",
+  "Spójrz na obiekt oddalony o około 6 metrów.",
+  "Utrzymuj wzrok na obiekcie przez 20 sekund.",
+  "Mrugaj swobodnie.",
+  "Wróć do pracy."
+ ]
+}
 ];
 </script>
 
@@ -998,8 +1013,9 @@ function showExercises(){
 
   "Nogi":[
    21,22,23,24,25
+  ],
+"Oczy":[26],
   ]
-
  };
 
  let html='';
@@ -1016,7 +1032,7 @@ function showExercises(){
    "
    onclick="toggleGroup('${group}')">
 
-   ▶ ${group}
+ 👁 ${group}
 
    </h3>
 
